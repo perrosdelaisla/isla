@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bienestar y felicidad — Perros de la Isla</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sc.css">
+</head>
+<body>
+<div id="app">
+
+  <div id="sc-cargando" class="sc-view sc-centro">
+    <p class="sc-cargando-txt">Cargando&hellip;</p>
+  </div>
+
+  <!-- Puerta cerrada: sin llave no se entra -->
+  <section id="sc-sinllave" class="sc-view sc-centro oculto">
+    <h1 class="sc-h1">Bienestar<br>y <em>felicidad</em></h1>
+    <p class="sc-p">
+      Esta medici&oacute;n se abre desde tu app, con tu perro ya cargado.
+      Entra ah&iacute; y toca <strong>Pinta el mural de tu perro</strong>.
+    </p>
+    <p class="sc-fine" id="sc-sinllave-motivo"></p>
+  </section>
+
+  <!-- Portada -->
+  <section id="sc-portada" class="sc-view sc-centro oculto">
+    <div class="sc-foto-wrap" id="sc-portada-foto"></div>
+    <div class="sc-eyebrow">Perros de la Isla</div>
+    <h1 class="sc-h1">Bienestar<br>y <em>felicidad</em></h1>
+    <p class="sc-claim" id="sc-portada-claim">Pinta el mural de tu perro</p>
+    <p class="sc-p">
+      Son preguntas sobre el d&iacute;a a d&iacute;a: lo que ves en casa, en el paseo,
+      cuando est&aacute;s con &eacute;l. No hay respuestas buenas ni malas, y ninguna
+      te va a juzgar. Contesta lo que pasa de verdad.
+    </p>
+    <button type="button" class="sc-btn sc-btn-claro" id="sc-empezar">Empezar</button>
+    <div class="sc-meta" id="sc-portada-meta"></div>
+  </section>
+
+  <!-- Entrada de bloque -->
+  <section id="sc-bloque" class="sc-view sc-centro oculto">
+    <div class="sc-bloque-num" id="sc-bloque-num"></div>
+    <h2 class="sc-bloque-tit" id="sc-bloque-tit"></h2>
+    <p class="sc-p" id="sc-bloque-txt"></p>
+    <button type="button" class="sc-btn sc-btn-claro" id="sc-bloque-seguir">Seguir</button>
+  </section>
+
+  <!-- Pregunta -->
+  <section id="sc-pregunta" class="sc-view oculto">
+    <div class="sc-prog-row">
+      <div class="sc-prog"><div class="sc-prog-fill" id="sc-prog-fill"></div></div>
+      <div class="sc-prog-num"><em id="sc-prog-act">1</em>/<span id="sc-prog-tot">54</span></div>
+    </div>
+    <div class="sc-q-scroll">
+      <h2 class="sc-q" id="sc-q-enunciado"></h2>
+      <p class="sc-q-ayuda oculto" id="sc-q-ayuda"></p>
+      <div id="sc-campos"></div>
+    </div>
+    <div class="sc-pie">
+      <button type="button" class="sc-atras" id="sc-atras">&larr; Atr&aacute;s</button>
+      <button type="button" class="sc-btn sc-btn-claro sc-btn-sm" id="sc-siguiente" disabled>Siguiente</button>
+    </div>
+  </section>
+
+  <!-- Parada -->
+  <section id="sc-parada" class="sc-view sc-centro oculto">
+    <h1 class="sc-h1">Hasta aqu&iacute;<br><em>por ahora</em></h1>
+    <p class="sc-p">
+      Por lo que nos has contado, esto se mira mejor en persona que por un
+      formulario. Hemos guardado tus respuestas y Charly las tiene.
+    </p>
+    <p class="sc-p sc-p-2">Te escribimos para verlo con calma.</p>
+  </section>
+
+  <!-- Resultado: el muro -->
+  <section id="sc-muro" class="sc-view oculto">
+    <div class="sc-muro-head">
+      <div class="sc-eyebrow">El mural de</div>
+      <h1 class="sc-muro-nombre" id="sc-muro-nombre"></h1>
+    </div>
+    <div class="sc-muro-lienzo">
+      <canvas id="sc-canvas"></canvas>
+    </div>
+    <div class="sc-leyenda" id="sc-leyenda"></div>
+    <p class="sc-p sc-p-2" id="sc-muro-pie"></p>
+  </section>
+
+</div>
+
+<script src="sc-api.js?v=1"></script>
+<script src="sc-muro.js?v=1"></script>
+<script src="sc.js?v=1"></script>
+<script>window.addEventListener('DOMContentLoaded', scInit);</script>
+</body>
+</html>

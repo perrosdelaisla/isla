@@ -179,6 +179,86 @@ img { display: block; }
 .btn-negro  { background: var(--pdi-negro); color: var(--pdi-crema); }
 .btn-crema  { background: var(--pdi-crema); color: var(--pdi-negro); }
 
+/* ---------- Las dos mediciones ----------
+   Misma caja, mismo peso: la unica diferencia entre ellas es que una esta
+   encendida y la otra no. La apagada lleva pointer-events:none, asi que no
+   responde al hover, ni al teclado, ni al clic. */
+
+.opt-list {
+  width: 100%;
+  max-width: 330px;
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.opt-card {
+  border-radius: var(--pdi-r-xl);
+  padding: 22px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.opt-card--on {
+  border: 1px solid rgba(245, 239, 224, 0.16);
+  background: rgba(245, 239, 224, 0.05);
+}
+.opt-card--off {
+  border: 1px dashed rgba(245, 239, 224, 0.2);
+  background: rgba(245, 239, 224, 0.02);
+  pointer-events: none;
+  user-select: none;
+}
+
+.opt-title {
+  font-family: var(--pdi-font-display);
+  text-transform: uppercase;
+  font-size: 30px;
+  line-height: 0.98;
+  letter-spacing: 0.6px;
+  margin: 0;
+}
+.opt-card--on  .opt-title    { color: var(--pdi-fg-0); }
+.opt-card--on  .opt-title em { font-style: normal; color: var(--pdi-rojo); }
+.opt-card--off .opt-title    { color: rgba(245, 239, 224, 0.42); }
+
+.opt-claim {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  margin-top: 10px;
+}
+.opt-card--on  .opt-claim { color: rgba(245, 239, 224, 0.82); }
+.opt-card--off .opt-claim { color: rgba(245, 239, 224, 0.4); }
+
+.opt-meta {
+  margin-top: 7px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.opt-card--on  .opt-meta { color: rgba(245, 239, 224, 0.4); }
+.opt-card--off .opt-meta { color: rgba(245, 239, 224, 0.26); }
+
+.opt-cta { margin-top: 18px; min-width: 190px; }
+
+.opt-cta--off {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 22px;
+  border-radius: var(--pdi-r-pill);
+  border: 1px solid rgba(245, 239, 224, 0.16);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: rgba(245, 239, 224, 0.42);
+}
+.opt-lock { width: 13px; height: 13px; flex: none; }
+
 /* ============================================================
    Intro
    ============================================================ */
@@ -223,11 +303,16 @@ img { display: block; }
 .intro-title {
   font-family: var(--pdi-font-display);
   text-transform: uppercase;
-  font-size: 46px;
+  font-size: 34px;
   line-height: 1;
   letter-spacing: 0.6px;
   margin-top: 6px;
   text-wrap: balance;
+}
+.intro-sub {
+  font-size: 13px;
+  color: rgba(245, 239, 224, 0.5);
+  margin: 8px 0 0;
 }
 .intro-title em { font-style: normal; color: var(--pdi-rojo); }
 .intro-body {
@@ -238,7 +323,6 @@ img { display: block; }
   margin: 14px auto 0;
 }
 .intro-body em { font-style: italic; font-weight: 500; color: var(--pdi-fg-0); }
-.intro .btn-pill { margin-top: 26px; min-width: 200px; }
 .intro-meta {
   margin-top: 14px;
   font-size: 10px;

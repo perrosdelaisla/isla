@@ -27,14 +27,36 @@
       <div class="intro-brand">Perros de la Isla</div>
       <div class="intro-tagline">Adiestramiento canino profesional</div>
       <div class="intro-pre">te presenta</div>
-      <h1 class="intro-title">La isla de<br><em>tu perro</em></h1>
-      <p class="intro-body">
-        17 preguntas para descubrir cómo está tu perro en sus cuatro dimensiones:
-        física, emocional, social y cognitiva. Una primera mirada a su
-        <em>bienestar</em> y su <em>felicidad</em>.
-      </p>
-      <button type="button" class="btn-pill btn-crema" id="btn-empezar">Empezar</button>
-      <div class="intro-meta">17 preguntas · 5 min · gratis</div>
+      <h1 class="intro-title">La isla de <em>tu perro</em></h1>
+      <p class="intro-sub">Dos formas de mirar c&oacute;mo est&aacute;.</p>
+
+      <!-- Las dos mediciones, en igualdad. La segunda se ve pero no se abre:
+           el enlace llega desde la app del cliente. Es inerte a proposito
+           (pointer-events en el CSS): por ahora no abre nada ni pide datos. -->
+      <div class="opt-list">
+
+        <div class="opt-card opt-card--on">
+          <h2 class="opt-title">Bienestar<br>y <em>felicidad</em></h2>
+          <div class="opt-claim">Haz florecer la isla de tu perro</div>
+          <div class="opt-meta">17 preguntas &middot; 5 min &middot; gratis</div>
+          <button type="button" class="btn-pill btn-crema opt-cta" id="btn-empezar">Empezar</button>
+        </div>
+
+        <div class="opt-card opt-card--off" aria-disabled="true">
+          <h2 class="opt-title">Bienestar<br>y felicidad</h2>
+          <div class="opt-claim">Pinta el mural de tu perro</div>
+          <div class="opt-meta">54 preguntas &middot; 10 min</div>
+          <div class="opt-cta opt-cta--off">
+            <svg class="opt-lock" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="4" y="10" width="16" height="11" rx="2.5" fill="currentColor"/>
+            </svg>
+            Solo para clientes
+          </div>
+        </div>
+
+      </div>
     </section>
 
     <!-- 2 · Cuestionario -->
