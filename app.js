@@ -103,6 +103,13 @@ async function init() {
 
     /* Modo cliente_activo — salta intro y registro */
     if (state.es_cliente_activo) {
+      /* Bloqueo de 20 días entre evaluaciones del mismo perro (16/12/2026):
+         si todavía no toca, se avisa antes de las preguntas. */
+      const disponible = await evaluacionDisponibleDesde(state.perro_id);
+      if (disponible) {
+        mostrarBloqueoEvaluacion(disponible);
+        return;
+      }
       iniciarCuestionario();
       return;
     }
@@ -143,6 +150,74 @@ function mostrarBannerToken(err) {
   banner.className = 'banner-info';
   banner.textContent = msg;
   view.insertBefore(banner, view.firstChild);
+}
+
+/* ============================================================
+   Bloqueo de 20 días entre evaluaciones (decisión de Charly, 16/12/2026)
+   La traba de fondo está en la base (submit_evaluacion_cliente_activo).
+   Aquí solo se avisa antes. Se cuenta por fecha en hora de Madrid, igual
+   que en la base y en la app de clientes: si la última fue el día D, la
+   siguiente se puede hacer desde el día D + 20.
+   ============================================================ */
+
+const EVAL_DIAS_ENTRE = 20;
+
+function ymdMadrid(date) {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).format(date);
+}
+
+/* Devuelve 'YYYY-MM-DD' si todavía no toca, o null si se puede hacer.
+   Si la consulta falla, no se bloquea: la base vuelve a comprobarlo. */
+async function evaluacionDisponibleDesde(perroId) {
+  try {
+    const res = await fetch(SUPA_URL + '/rest/v1/rpc/listar_evaluaciones_perro', {
+      method: 'POST',
+      headers: SUPA_HEADERS,
+      body: JSON.stringify({ p_perro_id: perroId })
+    });
+    if (!res.ok) return null;
+    const lista = await res.json();
+    if (!Array.isArray(lista) || lista.length === 0) return null;
+    const [y, m, d] = ymdMadrid(new Date(lista[0].created_at)).split('-').map(Number);
+    const disponible = new Date(Date.UTC(y, m - 1, d + EVAL_DIAS_ENTRE)).toISOString().slice(0, 10);
+    return ymdMadrid(new Date()) < disponible ? disponible : null;
+  } catch (err) {
+    console.error('[isla] no se pudo comprobar la última evaluación:', err);
+    return null;
+  }
+}
+
+function mostrarBloqueoEvaluacion(ymd) {
+  const [y, m, d] = ymd.split('-').map(Number);
+  const fecha = new Date(Date.UTC(y, m - 1, d, 12))
+    .toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+
+  document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+  const loading = document.getElementById('loading');
+  loading.innerHTML = '';
+
+  const box = document.createElement('div');
+  box.style.cssText = 'max-width:340px;padding:0 28px;text-align:center;display:flex;flex-direction:column;gap:14px;';
+
+  const titulo = document.createElement('h1');
+  titulo.textContent = 'Todavía no toca';
+  titulo.style.cssText = 'margin:0;font-family:var(--pdi-font-display);font-weight:400;font-size:40px;letter-spacing:0.02em;color:var(--pdi-crema);';
+
+  const texto = document.createElement('p');
+  texto.textContent = 'La próxima evaluación de ' + (state.nombrePerro || 'tu perro') +
+    ' estará disponible el ' + fecha + '. Entre una y otra dejamos ' + EVAL_DIAS_ENTRE +
+    ' días para que se puedan apreciar los cambios.';
+  texto.style.cssText = 'line-height:1.5;';
+
+  const pie = document.createElement('p');
+  pie.textContent = 'Puedes cerrar esta pestaña y volver a la app.';
+  pie.style.cssText = 'font-size:14px;opacity:0.7;';
+
+  box.append(titulo, texto, pie);
+  loading.appendChild(box);
+  loading.classList.remove('hidden');
 }
 
 function mostrarErrorFatal(msg) {
@@ -384,6 +459,11 @@ async function submitClienteActivo() {
     iniciarRiego();
   } catch (err) {
     console.error('[isla] error submit cliente activo:', err);
+    const bloqueo = String((err && err.message) || '').match(/EVALUACION_BLOQUEADA:(\d{4}-\d{2}-\d{2})/);
+    if (bloqueo) {
+      mostrarBloqueoEvaluacion(bloqueo[1]);
+      return;
+    }
     loadingEl.innerHTML =
       '<p class="error">No pudimos guardar la evaluación. Inténtalo de nuevo en unos segundos.</p>';
   }
