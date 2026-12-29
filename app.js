@@ -893,7 +893,7 @@ function renderTotalFoot(critical, nombre) {
     foot +=
       '<p class="total-foot-body">Tu adiestrador ya tiene esta evaluación. ' +
       'La trabajaréis juntos en la próxima clase.</p>' +
-      '<a href="https://perrosdelaisla.github.io/clases/" class="btn-pill btn-rojo total-cta">Volver a la app</a>';
+      '<a href="https://app.perrosdelaisla.es/clases/" class="btn-pill btn-rojo total-cta">Volver a la app</a>';
     return foot;
   }
 
