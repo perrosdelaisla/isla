@@ -893,7 +893,8 @@ function renderTotalFoot(critical, nombre) {
     foot +=
       '<p class="total-foot-body">Tu adiestrador ya tiene esta evaluación. ' +
       'La trabajaréis juntos en la próxima clase.</p>' +
-      '<a href="https://app.perrosdelaisla.es/clases/" class="btn-pill btn-rojo total-cta">Volver a la app</a>';
+      '<a href="https://app.perrosdelaisla.es/clases/" class="btn-pill btn-rojo total-cta" id="btn-volver-app">Volver a la app</a>' +
+      '<p class="total-foot-body" id="volver-app-pista" role="status" hidden>Cierra esta ventana con la X de arriba y estarás otra vez en la app.</p>';
     return foot;
   }
 
@@ -934,6 +935,19 @@ function renderTotalFoot(critical, nombre) {
 }
 
 function wireTotalFoot(body) {
+  /* La evaluación se abre en una ventana encima de la app: volver es cerrarla.
+     Ir por el enlace cargaba la app otra vez dentro de esa ventana y se quedaba
+     sin cargar. Si el móvil no deja cerrarla, se explica cómo; y un segundo
+     toque sigue el enlace, para quien la abrió en una pestaña suelta. */
+  const volver = body.querySelector('#btn-volver-app');
+  if (volver) volver.addEventListener('click', function (e) {
+    const pista = body.querySelector('#volver-app-pista');
+    if (!pista.hidden) return;
+    e.preventDefault();
+    window.close();
+    setTimeout(function () { pista.hidden = false; }, 500);
+  });
+
   const cta = body.querySelector('#btn-cta');
   if (cta) cta.addEventListener('click', abrirCTA);
 
